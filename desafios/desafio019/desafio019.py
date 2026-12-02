@@ -10,7 +10,7 @@ class Livro:
       self.atual = 1
       print(f':book: Você acabou de abrir o livro [red]"{self.titulo}"[/red] que tem [green]{self.pag} páginas[/green] no total. Você está na [yellow]página {self.atual}[/yellow]')
 
-   def avancar_paginas(self, qtd=0):
+   def avancar_paginas(self, qtd=1):
       self.count = 0
       for i in range(qtd):
          
