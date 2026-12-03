@@ -3,7 +3,20 @@ from rich import print
 
 class Caneta:
    def __init__(self, cor=''):
-      self.cor = cor
+      escolha = ''
+      match cor.lower().strip():
+         case 'azul':
+            escolha = '[blue]'
+         case 'vermelho' | 'vermelha':
+            escolha = 'red'
+         case 'verde':
+            escolha = '[green]'
+         case _:
+            escolha = 'white'
+
+
+
+      self.cor = escolha
       self.tampa = True
 
 
@@ -12,33 +25,23 @@ class Caneta:
       self.tampa = False
 
 
+   def tampar(self):
+      self.tampa = True
+
+
 
    def escrever(self, msg=''):
-      if self.cor == 'azul':
-         if self.tampa == True:
-            print(f'A [blue]caneta[/blue] está tampada!')
-         elif self.tampa == False:
-            print(f'[blue]{msg}[/blue]', end='')
-      
-      elif self.cor == 'vermelho':
-         if self.tampa == True:
-            print(f'A [red]caneta[/red] está tampada!')
-         elif self.tampa == False:
-            print(f'[red]{msg}[/red]', end='')
-
-      elif self.cor == 'verde':
-         if self.tampa == True:
-            print(f'A [green]caneta[/green] está tampada!')
-         elif self.tampa == False:
-            print(f'[green]{msg}[/green]', end='')
+      if not self.tampa:
+         print(f':prohibited: A {self.cor}caneta[/] está tampada!')
+         
 
       else:
-         print(f'A cor {self.cor} não é válida!')
+         print(f'{self.cor}{msg}[/]', end='')
 
 
    
 
-   def quebrar_linha(self, qtd=0):
+   def quebrar_linha(self, qtd=1):
       print('\n'*qtd, end='')
 
 
