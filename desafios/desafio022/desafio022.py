@@ -3,83 +3,83 @@ from rich.panel import Panel
 from os import system
 
 class ControleRemoto:
-   def __init__(self):
-      self.power = False
-      self.canal = 1
-      self.volume = 2
+   canal_min:int = 1
+   canal_max:int = 5
+   volume_min:int = 1
+   volume_max:int = 7
+   def __init__(self, canal=1, volume=2):
+      self.power:bool = False
+      self.canal_atual:int = canal
+      self.volume_atual:int = volume
+
+   def on_off(self):
+      self.power = not self.power
+
+   def canal_mais(self):
+      if self.power:
+         if self.canal_atual == ControleRemoto.canal_max:
+            self.canal_atual = ControleRemoto.canal_min
+         else:
+            self.canal_atual += 1
+
+   def canal_menos(self):
+      if self.power:
+         if self.canal_atual == ControleRemoto.canal_min:
+            self.canal_atual = ControleRemoto.canal_max
+         else:
+            self.canal_atual -= 1
+
+   def volume_mais(self):
+      if self.power:
+         if self.volume_atual != ControleRemoto.volume_max:
+            self.volume_atual += 1
+
+   def volume_menos(self):
+      if self.power:
+         if self.volume_atual != ControleRemoto.volume_min:
+            self.volume_atual -= 1
 
    def main(self):
-      while True:
-         msg = ''
+      conteudo = ''
 
-         if self.canal == 1:
-            can = f'[white on yellow]1[/] 2 3 4 5'
-         elif self.canal == 2:
-            can = f'1 [white on yellow]2[/] 3 4 5'
-         elif self.canal == 3:
-            can = f'1 2 [white on yellow]3[/] 4 5'
-         elif self.canal == 4:
-            can = f'1 2 3 [white on yellow]4[/] 5'
-         elif self.canal == 5:
-            can = f'1 2 3 4 [white on yellow]5[/]'
-
-
-         if self.volume == 1:
-            vol = f'[white on green]  [/white on green][black on white]        [/black on white]'
-         elif self.volume == 2:
-            vol = f'[white on green]    [/white on green][black on white]      [/black on white]'
-         elif self.volume == 3:
-            vol = f'[white on green]      [/white on green][black on white]    [/black on white]'
-         elif self.volume == 4:
-            vol = f'[white on green]        [/white on green][black on white]  [/black on white]'
-         elif self.volume == 5:
-            vol = f'[white on green]          [/white on green][black on white][/black on white]'
-
-
-         if self.power == False:
-            msg = f'[red]A TV está desligada'
-         elif self.power == True:
-            msg = f'CANAL = {can}\nVOLUME = {vol}'
-
-
-         system('clear')
-         tv = Panel(msg, title='[ TV ]', width=60)
-         print(tv)
-
-         comando = input(f'< CH{self.canal} >  - VOL{self.volume} +  ')
-
-         if comando == '<':
-            if self.canal == 1:
-               self.canal = 5
+      if not self.power:
+         conteudo = f':prohibited: [red]A tv está desligada[/]'
+      else:
+         conteudo = 'CANAL  = '
+         for canal in range(__class__.canal_min, __class__.canal_max+1):
+            if canal == self.canal_atual:
+               conteudo += f'[yellow on yellow] {canal} [/]'
             else:
-               self.canal -= 1
-         elif comando == '>':
-            if self.canal == 5:
-               self.canal = 1
+               conteudo += f' {canal} '
+
+         conteudo += f'\nVOLUME = '
+         for volume in range(ControleRemoto.volume_min, ControleRemoto.volume_max+1):
+            if volume <= self.volume_atual:
+               conteudo += f'[black on cyan]  [/]'
             else:
-               self.canal += 1
-         
-         elif comando == '-':
-            if self.volume == 1:
-               pass
-            else:
-               self.volume -= 1
-         elif comando == '+':
-            if self.volume == 5:
-               pass
-            else:
-               self.volume += 1
-         elif comando == '@':
-            if self.power == True:
-               self.power = False
-            elif self.power == False:
-               self.power = True
-         elif comando == '0':
-            break
-         else:
-            print('Comando inválido!')
+               conteudo += f'[black on white]  [/]'
+
+      tv = Panel(conteudo, title='[ TV ]', width=30)
+      print(tv)
+      
 
 
-
-controle = ControleRemoto()
-controle.main()
+c1 = ControleRemoto()
+while True:
+   system('clear')
+   c1.main()
+   comando = str(input(f' < CH{c1.canal_atual} >   - VOL{c1.volume_atual} +   '))
+   match comando:
+      case '0':
+         break
+      case '@':
+         c1.on_off()
+      case '>':
+         c1.canal_mais()
+      case '<':
+         c1.canal_menos()
+      case '+':
+         c1.volume_mais()
+      case '-':
+         c1.volume_menos()
+   
