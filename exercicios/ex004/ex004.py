@@ -16,7 +16,7 @@ class Aluno(Pessoa):
       self.turma = turma
 
    def fazer_matricula(self):
-      pass
+      print(f'{self.nome} acabou de fazer matrícula')
 
 
 class Professor(Pessoa):
@@ -26,7 +26,7 @@ class Professor(Pessoa):
       self.nivel = nivel
 
    def dar_aula(self):
-      pass
+      print(f'Prof. {self.nome} começou a dar aula')
 
 
 class Funcionario(Pessoa):
@@ -36,13 +36,21 @@ class Funcionario(Pessoa):
       self.setor = setor
 
    def bater_ponto(self):
-      pass
+      print(f'{self.nome} acabou de bater ponto')
 
 
 a1 = Aluno('José', 17, 'Informática', 'T01')
-
-p1 = Professor('Samuel', 37, 'Biologia', 'Mestre')
+p1 = Professor('Samuel', 37, 'Biologia', 'Mestrado')
+f1 = Funcionario('Cláudia', 27, 'Secretária', 'Secretaria')
 
 a1.fazer_aniversario()
+a1.fazer_matricula()
 inspect(a1)
+
+p1.dar_aula()
+p1.fazer_aniversario()
 inspect(p1)
+
+f1.fazer_aniversario()
+f1.bater_ponto()
+inspect(f1, methods=True)
