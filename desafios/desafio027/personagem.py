@@ -8,9 +8,10 @@ class Pesonagem(ABC):
       self.golpes = 0
 
    def atacar(self, alvo, dano=0):
+      print(f'{self.nome} ({self.vida}) atacou {alvo.nome} ({alvo.vida}) e causou {self.golpes} de dano!')
+
       self.golpes = randint(1, dano)
       alvo.receber_dano(alvo, self.golpes)
-      print(f'{self.nome} ({self.vida}) atacou {alvo.nome} ({alvo.vida}) e causou {self.golpes} de dano!')
 
    def receber_dano(self, alvo, dano=0):
       alvo.vida -= dano
