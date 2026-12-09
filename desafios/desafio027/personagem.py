@@ -13,7 +13,7 @@ class Pesonagem(ABC):
       print(f'{self.nome} ({self.vida}) atacou {alvo.nome} ({alvo.vida}) e causou {self.golpes} de dano!')
 
    def receber_dano(self, alvo, dano=0):
-      alvo.vida -= self.golpes
+      alvo.vida -= dano
 
    @abstractmethod
    def curar(self):
