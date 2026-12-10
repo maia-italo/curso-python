@@ -2,7 +2,7 @@ from rich import print
 from poligono import *
 
 def main():
-   p1 = Circulo(20)
+   p1 = Quadrado(12)
 
    print(f'Perímetro = {p1.perimetro():.1f}')
    print(f'Área = {p1.area():.1f}')

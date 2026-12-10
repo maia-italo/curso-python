@@ -2,8 +2,6 @@ from abc import ABC, abstractmethod
 from math import pi
 
 class Poligono(ABC):
-   qtd_lados: int = 0
-
    def __init__(self, qtd_lados=0):
       self.qtd_lados = qtd_lados
 
